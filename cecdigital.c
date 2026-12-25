@@ -313,6 +313,19 @@ void SendDigitalMode(uint8_t dataType, uint16_t subDigFreq, uint8_t *txBuffer)
         {129, 354},
     };
 
+    //43051000 for JA
+	const uint16_t adjFT8_430510[8][2] = 
+	{
+    	{ 0,   0},  // Tone 0:  +0.0000 Hz (def 0.0000 Hz)
+    	{13, 107},  // Tone 1:  +6.2750 Hz (def +0.0250 Hz)
+    	{26, 214},  // Tone 2: +12.5501 Hz (def +0.0501 Hz)
+    	{39, 321},  // Tone 3: +18.8251 Hz (def +0.0751 Hz)
+    	{95, 784},  // Tone 4: +25.0870 Hz (def +0.0870 Hz)
+    	{ 4,  30},  // Tone 5: +31.1616 Hz (def -0.0884 Hz)
+    	{17, 137},  // Tone 6: +37.4367 Hz (def -0.0633 Hz)
+    	{30, 244},  // Tone 7: +43.7118 Hz (def -0.0382 Hz)
+	};
+	
     //432065000
     const uint16_t adjFT8_432065[8][2] = 
     {
@@ -414,8 +427,10 @@ void SendDigitalMode(uint8_t dataType, uint16_t subDigFreq, uint8_t *txBuffer)
 
 //        if (BasicFreq >= 100000000)
 //            adjXtalFreq = adjFT8_1296065;
-        if (BasicFreq >= 40000000)
+        if (BasicFreq >= 43200000)
             adjXtalFreq = adjFT8_432065;
+		else if (BasicFreq >= 43000000)
+            adjXtalFreq = adjFT8_430510;
         else if (BasicFreq >= 14440000)
             adjXtalFreq = adjFT8_144460;
         else if (BasicFreq >= 14400000)
