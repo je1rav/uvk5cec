@@ -74,6 +74,8 @@ ENABLE_SSTV_APRS_SIDETOME     ?= 1
 ENABLE_CEC_INTERFACE_CABLE    ?= 0
 ENABLE_VOLT_HIGH_CHECK        ?= 1
 
+# ---- JE1RAV  (TX power limit)
+ENABLE_TX_POWER_LIMIT_1W      ?= 1
 
 # ---- DEBUGGING ----
 ENABLE_AM_FIX_SHOW_DATA       ?= 0
@@ -520,6 +522,10 @@ endif
 
 # END OF KD8CEC WORK
 
+# JE1RAV (limit TX power below 1W)
+ifeq ($(ENABLE_TX_POWER_LIMIT_1W),1)
+	CFLAGS  += -DENABLE_TX_POWER_LIMIT_1W
+endif
 
 LDFLAGS =
 LDFLAGS += -z noexecstack -mcpu=cortex-m0 -nostartfiles -Wl,-T,firmware.ld -Wl,--gc-sections
