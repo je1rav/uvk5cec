@@ -429,7 +429,7 @@ void SendDigitalMode(uint8_t dataType, uint16_t subDigFreq, uint8_t *txBuffer)
 //            adjXtalFreq = adjFT8_1296065;
         if (BasicFreq >= 43200000)
             adjXtalFreq = adjFT8_432065;
-		else if (BasicFreq >= 43000000)
+        else if (BasicFreq >= 43000000)
             adjXtalFreq = adjFT8_430510;
         else if (BasicFreq >= 14440000)
             adjXtalFreq = adjFT8_144460;
