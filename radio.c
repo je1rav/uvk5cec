@@ -516,7 +516,7 @@ void RADIO_ConfigureSquelchAndOutputPower(VFO_Info_t *pInfo)
 		Txp[1] = (Txp_CAL[1] * 5) / 10 ;
 		Txp[2] = (Txp_CAL[2] * 5) / 10 ;
 	}
-	else if (Band == BAND3_137MHz && Txp[0]>(Txp[0]_CAL*5)/15){
+	else if (Band == BAND3_137MHz && Txp[0]>(Txp_CAL[0]*5)/15){
 		Txp[0] = (Txp_CAL[0] * 5) / 15 ;
 		Txp[1] = (Txp_CAL[1] * 5) / 15 ;
 		Txp[2] = (Txp_CAL[2] * 5) / 15 ;
